@@ -12,18 +12,8 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="pt-BR">
-      <body className="min-h-full flex flex-col">
-        <header>
-          <h1>Header</h1>
-        </header>
-
-        {children}
-
-        <footer>
-          <h1>Footer</h1>
-        </footer>
-      </body>
+    <html lang="pt-BR" className="dark">
+      <body>{children}</body>
     </html>
   );
 }
