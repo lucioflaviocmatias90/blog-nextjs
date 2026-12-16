@@ -7,14 +7,13 @@ export const metadata: Metadata = {
 };
 
 type RootLayoutProps = {
-  children: React.ReactNode
-}
+  children: React.ReactNode;
+};
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="pt-BR">
       <body className="min-h-full flex flex-col">
-
         <header>
           <h1>Header</h1>
         </header>
@@ -24,8 +23,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <footer>
           <h1>Footer</h1>
         </footer>
-
-        </body>
+      </body>
     </html>
   );
 }
