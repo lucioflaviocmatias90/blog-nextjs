@@ -53,8 +53,18 @@
     ["cn\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
   ],
   "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "off",
     "strings": "on"
   },
+  // Deixa o popup de sugestões mais rápido (padrão é 10ms)
+  "editor.quickSuggestionsDelay": 10,
+  // Sugere propriedades, métodos e componentes ao digitar caracteres como "." ou "<"
+  "editor.suggestOnTriggerCharacters": true,
+  // Aceita a sugestão selecionada ao pressionar Enter
+  "editor.acceptSuggestionOnEnter": "on",
+  // Mostra trechos de código (snippets) no topo das sugestões
+  "editor.snippetSuggestions": "top",
 
   "git.autofetch": true,
   "git.confirmSync": false
