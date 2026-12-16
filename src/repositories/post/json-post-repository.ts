@@ -8,13 +8,15 @@ const JSON_POSTS_FILE_PATH = resolve(
   ROOT_DIR,
   "src",
   "db",
-  "seed",
+  "seeds",
   "posts.json",
 );
 
 export class JsonPostRepository implements PostRepository {
   private async readFromDisk() {
-    const jsonContent = await readFile(JSON_POSTS_FILE_PATH, "utf-8");
+    const jsonContent = await readFile(JSON_POSTS_FILE_PATH, {
+      encoding: "utf-8",
+    });
     const { posts } = JSON.parse(jsonContent) as { posts: PostModel[] };
 
     return posts;
@@ -33,3 +35,5 @@ export class JsonPostRepository implements PostRepository {
     return foundPost;
   }
 }
+
+export const postRepository = new JsonPostRepository();
