@@ -9,19 +9,21 @@ type PostSummaryProps = {
   postExcerpt: string;
 };
 
-export default function PostSummary({
+export default async function PostSummary({
   postHeading,
   postLink,
   postCreated,
   postTitle,
   postExcerpt,
 }: PostSummaryProps) {
+  const relativeDate = await formatDistanceToNow(postCreated);
+
   return (
     <div className="flex flex-col gap-4 sm:justify-center">
       <time
         className="text-slate-600 block text-sm/tight"
         dateTime={postCreated}
-        title={formatDistanceToNow(postCreated)}
+        title={relativeDate}
       >
         {formatDatetime(postCreated)}
       </time>
