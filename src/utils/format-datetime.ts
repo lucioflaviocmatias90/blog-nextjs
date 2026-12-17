@@ -1,4 +1,7 @@
-import { format, formatDistanceToNow } from "date-fns";
+import {
+  formatDistanceToNow as dateFnsFormatDistanceToNow,
+  format,
+} from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 export function formatDatetime(rawDate: string): string {
@@ -7,8 +10,8 @@ export function formatDatetime(rawDate: string): string {
   });
 }
 
-export function formatRelativeDate(rawDate: string): string {
-  return formatDistanceToNow(rawDate, {
+export function formatDistanceToNow(rawDate: string): string {
+  return dateFnsFormatDistanceToNow(rawDate, {
     locale: ptBR,
     addSuffix: true,
   });
