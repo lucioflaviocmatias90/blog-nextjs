@@ -1,9 +1,9 @@
-import { findAllPublicPosts } from "@/lib/post/queries";
+import { findAllPublicPostsCached } from "@/lib/post/queries";
 import PostCoverImage from "../PostCoverImage";
 import PostSummary from "../PostSummary";
 
 export default async function PostsList() {
-  const publishedPosts = await findAllPublicPosts();
+  const publishedPosts = await findAllPublicPostsCached();
   const posts = publishedPosts.slice(1);
 
   return (

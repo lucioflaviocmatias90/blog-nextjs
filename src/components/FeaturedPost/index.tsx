@@ -1,9 +1,9 @@
-import { findAllPublicPosts } from "@/lib/post/queries";
+import { findAllPublicPostsCached } from "@/lib/post/queries";
 import PostCoverImage from "../PostCoverImage";
 import PostSummary from "../PostSummary";
 
 export default async function FeaturedPost() {
-  const publishedPosts = await findAllPublicPosts();
+  const publishedPosts = await findAllPublicPostsCached();
   const post = publishedPosts[0];
   const postLink = `/post/${post.slug}`;
 
