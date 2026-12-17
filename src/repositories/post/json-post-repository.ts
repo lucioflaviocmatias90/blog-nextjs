@@ -36,6 +36,15 @@ export class JsonPostRepository implements PostRepository {
 
     return foundPost;
   }
+
+  async findBySlug(slug: string): Promise<PostModel> {
+    const posts = await this.readFromDisk();
+    const foundPost = posts.find((post) => post.slug === slug);
+
+    if (!foundPost) throw new Error("Post not found");
+
+    return foundPost;
+  }
 }
 
 export const postRepository = new JsonPostRepository();
